@@ -1,6 +1,6 @@
 Name:           nispor
 Version:        0.6.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
@@ -88,6 +88,9 @@ popd
 %{_includedir}/nispor.h
 
 %changelog
+* Mon Oct 19 2020 Gris Ge <fge@redhat.com> - 0.6.1-2
+- Rebuild to load the compose settings.
+
 * Tue Oct 13 2020 Gris Ge <fge@redhat.com> - 0.6.1-1
 - Upgrade to 0.6.1
 
