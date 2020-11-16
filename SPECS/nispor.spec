@@ -1,6 +1,6 @@
 Name:           nispor
-Version:        1.0.0
-Release:        1%{?dist}
+Version:        1.0.1
+Release:        2%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
@@ -89,6 +89,12 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Fri Nov 13 2020 Gris Ge <fge@redhat.com> - 1.0.1-2
+- Upload new cargo vendor tarbal without crates used for windows platform.
+
+* Tue Nov 10 2020 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.1-1
+- Upgrade to 1.0.1
+
 * Mon Nov 09 2020 Gris Ge <fge@redhat.com> - 1.0.0-1
 - Upgrade to 1.0.0
 
