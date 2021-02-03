@@ -1,0 +1,47 @@
+From 32e5d0a2e217322e144fe1ffe916e217133c2b74 Mon Sep 17 00:00:00 2001
+From: Fernando Fernandez Mancera <ffmancera@riseup.net>
+Date: Mon, 25 Jan 2021 13:59:40 +0100
+Subject: [PATCH] bond: add support to vlan+srcmac tx hashing option
+
+The new vlan+srcmac tx hashing option is now available at kernel
+upstream. Nispor should support it.
+
+Ref: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/commit/?id=7b8fc0103bb51d1d3e1fb5fd67958612e709f883
+
+Signed-off-by: Fernando Fernandez Mancera <ffmancera@riseup.net>
+---
+ src/lib/ifaces/bond.rs | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/lib/ifaces/bond.rs b/src/lib/ifaces/bond.rs
+index d3a3b6c..63fafeb 100644
+--- a/src/lib/ifaces/bond.rs
++++ b/src/lib/ifaces/bond.rs
+@@ -171,6 +171,7 @@ const BOND_XMIT_POLICY_LAYER34: u8 = 1;
+ const BOND_XMIT_POLICY_LAYER23: u8 = 2;
+ const BOND_XMIT_POLICY_ENCAP23: u8 = 3;
+ const BOND_XMIT_POLICY_ENCAP34: u8 = 4;
++const BOND_XMIT_POLICY_VLAN_SRCMAC: u8 = 5;
+ 
+ #[derive(Serialize, Deserialize, Debug, PartialEq, Clone)]
+ #[serde(rename_all = "lowercase")]
+@@ -185,6 +186,8 @@ pub enum BondXmitHashPolicy {
+     Encap23,
+     #[serde(rename = "encap3+4")]
+     Encap34,
++    #[serde(rename = "vlan+srcmac")]
++    VlanSrcMac,
+     Other(u8),
+ }
+ 
+@@ -196,6 +199,7 @@ impl From<u8> for BondXmitHashPolicy {
+             BOND_XMIT_POLICY_LAYER23 => Self::Layer23,
+             BOND_XMIT_POLICY_ENCAP23 => Self::Encap23,
+             BOND_XMIT_POLICY_ENCAP34 => Self::Encap34,
++            BOND_XMIT_POLICY_VLAN_SRCMAC => Self::VlanSrcMac,
+             _ => Self::Other(d),
+         }
+     }
+-- 
+2.29.2
+

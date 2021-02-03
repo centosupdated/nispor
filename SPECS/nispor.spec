@@ -1,11 +1,12 @@
 Name:           nispor
 Version:        1.0.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.xz
+Patch0:         BZ_1919986-bond-add-support-to-vlan-srcmac-tx-hashing-option.patch
 BuildRequires:  pkg-config
 BuildRequires:  python3-devel
 BuildRequires:  rust-toolset
@@ -89,6 +90,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Tue Feb 02 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.1-3
+- Add support to bond vlan+srcmac tx hashing option. RHBZ#1919986
+
 * Fri Nov 13 2020 Gris Ge <fge@redhat.com> - 1.0.1-2
 - Upload new cargo vendor tarbal without crates used for windows platform.
 
