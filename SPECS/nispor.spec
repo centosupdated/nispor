@@ -1,12 +1,13 @@
 Name:           nispor
 Version:        1.0.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.xz
 Patch0:         BZ_1919986-bond-add-support-to-vlan-srcmac-tx-hashing-option.patch
+Patch1:         BZ_1926941-remove-the-varlink-support.patch
 BuildRequires:  pkg-config
 BuildRequires:  python3-devel
 BuildRequires:  rust-toolset
@@ -54,14 +55,9 @@ popd
 
 %post
 /sbin/ldconfig
-%systemd_post nispor.service
-
-%preun
-%systemd_preun nispor.service
 
 %postun
 /sbin/ldconfig
-%systemd_postun_with_restart nispor.service
 
 %install
 env SKIP_PYTHON_INSTALL=1 PREFIX=%{_prefix} LIBDIR=%{_libdir} %make_install
@@ -74,10 +70,7 @@ popd
 %doc AUTHORS CHANGELOG DEVEL.md README.md
 %license LICENSE
 %{_bindir}/npc
-%{_bindir}/npd
 %{_libdir}/libnispor.so.*
-%{_unitdir}/nispor.socket
-%{_unitdir}/nispor.service
 
 %files -n       python3-%{name}
 %license LICENSE
@@ -90,6 +83,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Thu Feb 18 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-4
+- Remove the varlink support. RHBZ#1926941
+
 * Tue Feb 02 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.1-3
 - Add support to bond vlan+srcmac tx hashing option. RHBZ#1919986
 
