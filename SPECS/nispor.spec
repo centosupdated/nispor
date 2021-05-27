@@ -1,13 +1,11 @@
 Name:           nispor
-Version:        1.0.1
-Release:        4%{?dist}
+Version:        1.1.0
+Release:        1%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.xz
-Patch0:         BZ_1919986-bond-add-support-to-vlan-srcmac-tx-hashing-option.patch
-Patch1:         BZ_1926941-remove-the-varlink-support.patch
 BuildRequires:  pkg-config
 BuildRequires:  python3-devel
 BuildRequires:  rust-toolset
@@ -83,6 +81,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Tue May 25 2021 Wen Liang <wenliang@redhat.com> - 1.1.0-1
+- Upgrade to 1.1.0. RHBZ#1942459
+
 * Thu Feb 18 2021 Fernando Fernandez Mancera <ferferna@redhat.com> - 1.0.2-4
 - Remove the varlink support. RHBZ#1926941
 
