@@ -1,11 +1,14 @@
 Name:           nispor
 Version:        1.1.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.xz
+Patch1:         0001-npc-Show-brief-network-state-when-no-argument.patch
+Patch2:         0002-ethtool-feature-tx-lockless-is-not-changeable.patch
+Patch3:         0003-loopback-Fix-interface-type-of-loopback.patch
 BuildRequires:  pkg-config
 BuildRequires:  python3-devel
 BuildRequires:  rust-toolset
@@ -81,6 +84,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Tue Jun 08 2021 Gris Ge <fge@redhat.com> - 1.1.0-2
+- Fix cli output, loopback interface and ethtool features.
+
 * Tue May 25 2021 Wen Liang <wenliang@redhat.com> - 1.1.0-1
 - Upgrade to 1.1.0. RHBZ#1942459
 
