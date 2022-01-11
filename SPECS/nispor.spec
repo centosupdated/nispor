@@ -1,6 +1,6 @@
 Name:           nispor
-Version:        1.1.1
-Release:        2%{?dist}
+Version:        1.2.2
+Release:        1%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
@@ -127,6 +127,7 @@ This package contains C binding of %{name}.
 _FLAGS=`sed -ne 's/rustflags = "\(.\+\)"/\1/p' .cargo/config.toml`
 sed -i -e "s/rustflags = \[\(.\+\), \]$/rustflags = [\1, \"$_FLAGS\"]/" \
     .cargo/config
+rm .cargo/config.toml
 
 %build
 make
@@ -164,6 +165,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Fri Dec 03 2021 Gris Ge <fge@redhat.com> - 1.2.2-1
+- Upgrade to 1.2.2. Resolves: RHBZ#1996623
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.1.1-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
