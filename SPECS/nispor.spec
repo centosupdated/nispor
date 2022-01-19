@@ -1,5 +1,5 @@
 Name:           nispor
-Version:        1.2.2
+Version:        1.2.3
 Release:        1%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
@@ -164,6 +164,12 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Thu Jan 13 2022  - 1.2.3-1
+- Update to 1.2.3. RHBZ#1996619
+
+* Fri Jan 07 2022 Gris Ge <fge@redhat.com> - 1.2.2-2
+- Fix bridge vlan filtering on i40e. RHBZ#2026621
+
 * Tue Nov 30 2021 Gris Ge <fge@redhat.com> - 1.2.2-1
 - Upgrade to 1.2.2. RHBZ#1996619
 
