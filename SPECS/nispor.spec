@@ -1,11 +1,12 @@
 Name:           nispor
 Version:        1.1.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.xz
+Patch1:         fix_vlan_filtering_on_i40e.patch
 BuildRequires:  pkg-config
 BuildRequires:  python3-devel
 BuildRequires:  rust-toolset
@@ -164,6 +165,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Fri Jan 07 2022 Gris Ge <fge@redhat.com> - 1.1.1-2
+- Fix VLAN fitler on i40e. RHBZ#2040317
+
 * Sat Jun 19 2021 Gris Ge <fge@redhat.com> - 1.1.1-1
 - Upgrade to 1.1.1. RHBZ#1942459
 
