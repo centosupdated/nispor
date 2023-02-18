@@ -1,5 +1,5 @@
 Name:           nispor
-Version:        1.2.9
+Version:        1.2.10
 Release:        1%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
@@ -165,6 +165,9 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Thu Feb 16 2023 Gris Ge <fge@redhat.com> - 1.2.10-1
+- Upgrade to 1.2.10. RHBZ#2153166
+
 * Thu Dec 15 2022 Gris Ge <fge@redhat.com> - 1.2.9-1
 - Upgrade to 1.2.9. RHBZ#2153166
 
