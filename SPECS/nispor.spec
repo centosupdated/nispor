@@ -1,100 +1,86 @@
 Name:           nispor
-Version:        1.2.7
+Version:        1.2.10
 Release:        1%{?dist}
 Summary:        API for network status querying
 License:        ASL 2.0
 URL:            https://github.com/nispor/nispor
 Source:         https://github.com/nispor/nispor/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-Source1:        %{name}-vendor-%{version}.tar.xz
+Source1:        https://github.com/nispor/nispor/releases/download/v%{version}/nispor-vendor-%{version}.tar.xz
 BuildRequires:  pkg-config
 BuildRequires:  python3-devel
 BuildRequires:  rust-toolset
 BuildRequires:  systemd-rpm-macros
 BuildRequires:  systemd-devel
 
-Provides: bundled(crate(aho-corasick)) = 0.7.18
-Provides: bundled(crate(ansi_term)) = 0.12.1
-Provides: bundled(crate(anyhow)) = 1.0.58
+Provides: bundled(crate(aho-corasick)) = 0.7.20
+Provides: bundled(crate(anyhow)) = 1.0.68
 Provides: bundled(crate(atty)) = 0.2.14
 Provides: bundled(crate(autocfg)) = 1.1.0
 Provides: bundled(crate(bitflags)) = 1.3.2
 Provides: bundled(crate(byteorder)) = 1.4.3
-Provides: bundled(crate(bytes)) = 1.1.0
+Provides: bundled(crate(bytes)) = 1.3.0
 Provides: bundled(crate(cfg-if)) = 1.0.0
-Provides: bundled(crate(clap)) = 3.2.6
-Provides: bundled(crate(clap_lex)) = 0.2.3
-Provides: bundled(crate(ctor)) = 0.1.22
-Provides: bundled(crate(diff)) = 0.1.12
-Provides: bundled(crate(env_logger)) = 0.9.0
-Provides: bundled(crate(ethtool)) = 0.2.3
-Provides: bundled(crate(futures)) = 0.3.21
-Provides: bundled(crate(futures-channel)) = 0.3.21
-Provides: bundled(crate(futures-core)) = 0.3.21
-Provides: bundled(crate(futures-executor)) = 0.3.21
-Provides: bundled(crate(futures-io)) = 0.3.21
-Provides: bundled(crate(futures-macro)) = 0.3.21
-Provides: bundled(crate(futures-sink)) = 0.3.21
-Provides: bundled(crate(futures-task)) = 0.3.21
-Provides: bundled(crate(futures-util)) = 0.3.21
-Provides: bundled(crate(genetlink)) = 0.2.3
-Provides: bundled(crate(hashbrown)) = 0.12.1
-Provides: bundled(crate(hermit-abi)) = 0.1.19
+Provides: bundled(crate(clap)) = 3.2.23
+Provides: bundled(crate(clap_lex)) = 0.2.4
+Provides: bundled(crate(diff)) = 0.1.13
+Provides: bundled(crate(env_logger)) = 0.9.3
+Provides: bundled(crate(ethtool)) = 0.2.4
+Provides: bundled(crate(futures)) = 0.3.26
+Provides: bundled(crate(futures-channel)) = 0.3.26
+Provides: bundled(crate(futures-core)) = 0.3.26
+Provides: bundled(crate(futures-executor)) = 0.3.26
+Provides: bundled(crate(futures-io)) = 0.3.26
+Provides: bundled(crate(futures-macro)) = 0.3.26
+Provides: bundled(crate(futures-sink)) = 0.3.26
+Provides: bundled(crate(futures-task)) = 0.3.26
+Provides: bundled(crate(futures-util)) = 0.3.26
+Provides: bundled(crate(genetlink)) = 0.2.4
+Provides: bundled(crate(hashbrown)) = 0.12.3
 Provides: bundled(crate(humantime)) = 2.1.0
-Provides: bundled(crate(indexmap)) = 1.9.1
-Provides: bundled(crate(itoa)) = 1.0.2
-Provides: bundled(crate(libc)) = 0.2.126
-Provides: bundled(crate(linked-hash-map)) = 0.5.4
+Provides: bundled(crate(indexmap)) = 1.9.2
+Provides: bundled(crate(itoa)) = 1.0.5
+Provides: bundled(crate(libc)) = 0.2.139
 Provides: bundled(crate(log)) = 0.4.17
 Provides: bundled(crate(memchr)) = 2.5.0
-Provides: bundled(crate(mio)) = 0.8.4
-Provides: bundled(crate(mptcp-pm)) = 0.1.1
-Provides: bundled(crate(netlink-packet-core)) = 0.4.2
-Provides: bundled(crate(netlink-packet-generic)) = 0.3.1
-Provides: bundled(crate(netlink-packet-route)) = 0.12.0
-Provides: bundled(crate(netlink-packet-utils)) = 0.5.1
-Provides: bundled(crate(netlink-proto)) = 0.10.0
-Provides: bundled(crate(netlink-sys)) = 0.8.3
-Provides: bundled(crate(nix)) = 0.24.1
-Provides: bundled(crate(once_cell)) = 1.12.0
-Provides: bundled(crate(os_str_bytes)) = 6.1.0
-Provides: bundled(crate(output_vt100)) = 0.1.3
-Provides: bundled(crate(paste)) = 1.0.7
+Provides: bundled(crate(mio)) = 0.8.5
+Provides: bundled(crate(mptcp-pm)) = 0.1.2
+Provides: bundled(crate(netlink-packet-core)) = 0.5.0
+Provides: bundled(crate(netlink-packet-generic)) = 0.3.2
+Provides: bundled(crate(netlink-packet-route)) = 0.15.0
+Provides: bundled(crate(netlink-packet-utils)) = 0.5.2
+Provides: bundled(crate(netlink-proto)) = 0.11.1
+Provides: bundled(crate(netlink-sys)) = 0.8.4
+Provides: bundled(crate(nix)) = 0.26.2
+Provides: bundled(crate(once_cell)) = 1.17.0
+Provides: bundled(crate(os_str_bytes)) = 6.4.1
+Provides: bundled(crate(paste)) = 1.0.11
 Provides: bundled(crate(pin-project-lite)) = 0.2.9
 Provides: bundled(crate(pin-utils)) = 0.1.0
-Provides: bundled(crate(pretty_assertions)) = 1.2.1
-Provides: bundled(crate(proc-macro2)) = 1.0.40
-Provides: bundled(crate(quote)) = 1.0.20
-Provides: bundled(crate(regex)) = 1.5.6
-Provides: bundled(crate(regex-syntax)) = 0.6.26
-Provides: bundled(crate(rtnetlink)) = 0.10.1
-Provides: bundled(crate(ryu)) = 1.0.10
-Provides: bundled(crate(serde)) = 1.0.137
-Provides: bundled(crate(serde_derive)) = 1.0.137
-Provides: bundled(crate(serde_json)) = 1.0.81
-Provides: bundled(crate(serde_yaml)) = 0.8.24
-Provides: bundled(crate(slab)) = 0.4.6
-Provides: bundled(crate(socket2)) = 0.4.4
+Provides: bundled(crate(pretty_assertions)) = 1.3.0
+Provides: bundled(crate(proc-macro2)) = 1.0.50
+Provides: bundled(crate(quote)) = 1.0.23
+Provides: bundled(crate(regex)) = 1.7.1
+Provides: bundled(crate(regex-syntax)) = 0.6.28
+Provides: bundled(crate(rtnetlink)) = 0.12.0
+Provides: bundled(crate(ryu)) = 1.0.12
+Provides: bundled(crate(serde)) = 1.0.152
+Provides: bundled(crate(serde_derive)) = 1.0.152
+Provides: bundled(crate(serde_json)) = 1.0.91
+Provides: bundled(crate(serde_yaml)) = 0.9.17
+Provides: bundled(crate(slab)) = 0.4.7
+Provides: bundled(crate(socket2)) = 0.4.7
+Provides: bundled(crate(static_assertions)) = 1.1.0
 Provides: bundled(crate(strsim)) = 0.10.0
-Provides: bundled(crate(syn)) = 1.0.98
-Provides: bundled(crate(termcolor)) = 1.1.3
-Provides: bundled(crate(textwrap)) = 0.15.0
-Provides: bundled(crate(thiserror)) = 1.0.31
-Provides: bundled(crate(thiserror-impl)) = 1.0.31
-Provides: bundled(crate(tokio)) = 1.19.2
-Provides: bundled(crate(tokio-macros)) = 1.8.0
-Provides: bundled(crate(unicode-ident)) = 1.0.1
-Provides: bundled(crate(wasi)) = 0.11.0
-Provides: bundled(crate(winapi)) = 0.3.9
-Provides: bundled(crate(winapi-i686-pc-windows-gnu)) = 0.4.0
-Provides: bundled(crate(winapi-util)) = 0.1.5
-Provides: bundled(crate(winapi-x86_64-pc-windows-gnu)) = 0.4.0
-Provides: bundled(crate(windows-sys)) = 0.36.1
-Provides: bundled(crate(windows_aarch64_msvc)) = 0.36.1
-Provides: bundled(crate(windows_i686_gnu)) = 0.36.1
-Provides: bundled(crate(windows_i686_msvc)) = 0.36.1
-Provides: bundled(crate(windows_x86_64_gnu)) = 0.36.1
-Provides: bundled(crate(windows_x86_64_msvc)) = 0.36.1
-Provides: bundled(crate(yaml-rust)) = 0.4.5
+Provides: bundled(crate(syn)) = 1.0.107
+Provides: bundled(crate(termcolor)) = 1.2.0
+Provides: bundled(crate(textwrap)) = 0.16.0
+Provides: bundled(crate(thiserror)) = 1.0.38
+Provides: bundled(crate(thiserror-impl)) = 1.0.38
+Provides: bundled(crate(tokio)) = 1.25.0
+Provides: bundled(crate(tokio-macros)) = 1.8.2
+Provides: bundled(crate(unicode-ident)) = 1.0.6
+Provides: bundled(crate(unsafe-libyaml)) = 0.2.5
+Provides: bundled(crate(yansi)) = 0.5.1
 
 %description
 Unified interface for Linux network state querying.
@@ -166,6 +152,12 @@ popd
 %{_libdir}/pkgconfig/nispor.pc
 
 %changelog
+* Thu Feb 16 2023 Gris Ge <fge@redhat.com> - 1.2.10-1
+- Upgrade to 1.2.10. RHBZ#2153165
+
+* Thu Dec 15 2022 Gris Ge <fge@redhat.com> - 1.2.9-1
+- Upgrade to 1.2.9. RHBZ#2153165
+
 * Thu Jun 30 2022 Gris Ge <fge@redhat.com> - 1.2.7-1
 - Upgrade to 1.2.7.
 
